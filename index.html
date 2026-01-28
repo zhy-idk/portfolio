@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Portfolio</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+    />
+  </head>
+  <body>
+    <div
+      class="bg-image blur-img d-flex align-items-center justify-content-center"
+    ></div>
+    <div class="dark-overlay"></div>
+
+    <div class="content container">
+      <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-4">
+          <div class="card text-white shadow">
+            <div class="card-body">
+              <h2
+                class="d-inline-flex ps-3"
+                data-bs-toggle="tooltip"
+                data-bs-placement="right"
+                data-bs-title="Or call me Zhy"
+              >
+                Ralph
+              </h2>
+              <div class="px-3 mb-2 d-flex gap-2 flex-wrap">
+                <button
+                  class="btn btn-dark border"
+                  data-bs-toggle="modal"
+                  data-bs-target="#worksModal"
+                >
+                  Works
+                </button>
+                <button
+                  class="btn btn-dark border"
+                  data-bs-toggle="modal"
+                  data-bs-target="#achievementsModal"
+                >
+                  Achievements
+                </button>
+                <button
+                  class="btn btn-dark border"
+                  data-bs-toggle="modal"
+                  data-bs-target="#aboutMeModal"
+                >
+                  More About Me
+                </button>
+              </div>
+              <p class="card-text px-3">
+                Hello! I'm Ralph Zhyros S. Ompoc, a fourth-year Information
+                Technology student at STI College Sta Maria. I have a knack for
+                problem-solving and a passion for technology. I'm currently
+                looking for internship opportunities to apply my skills and gain
+                practical experience in the IT field.
+              </p>
+              <div class="d-flex justify-content-center gap-2">
+                <a
+                  href="https://github.com/zhy-idk"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="bi bi-github"
+                  data-bs-toggle="tooltip"
+                  data-bs-placement="bottom"
+                  data-bs-title="My GitHub Profile"
+                >
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/ralphzhyrosompoc/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="bi bi-linkedin"
+                  data-bs-toggle="tooltip"
+                  data-bs-placement="bottom"
+                  data-bs-title="My LinkedIn Profile"
+                >
+                </a>
+                <a
+                  href="assets/Ompoc_resume.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="bi bi-file-earmark-person-fill"
+                  data-bs-toggle="tooltip"
+                  data-bs-placement="bottom"
+                  data-bs-title="My Resume"
+                >
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Works Modal -->
+    <div
+      class="modal fade"
+      id="worksModal"
+      tabindex="-1"
+      aria-labelledby="staticBackdropLabel"
+      aria-hidden="true"
+    >
+      <div
+        class="modal-dialog modal-dialog-scrollable modal-dialog-centered modal-lg"
+      >
+        <div class="modal-content">
+          <div class="modal-header">
+            <h1 class="modal-title fs-5" id="staticBackdropLabel">Works</h1>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <!-- Pedalpoint -->
+          <div class="modal-body text-center border-bottom">
+            <h5>Pedalpoint</h5>
+            <div class="container border-bottom pb-3 mb-3">
+              <div class="row justify-content-center">
+                <div class="col-12 col-md-6">
+                  <div id="carouselPedalpoint" class="carousel slide">
+                    <div class="carousel-indicators">
+                      <button
+                        type="button"
+                        data-bs-target="#carouselPedalpoint"
+                        data-bs-slide-to="0"
+                        class="active"
+                        aria-current="true"
+                        aria-label="Slide 1"
+                      ></button>
+                      <button
+                        type="button"
+                        data-bs-target="#carouselPedalpoint"
+                        data-bs-slide-to="1"
+                        aria-label="Slide 2"
+                      ></button>
+                      <button
+                        type="button"
+                        data-bs-target="#carouselPedalpoint"
+                        data-bs-slide-to="2"
+                        aria-label="Slide 3"
+                      ></button>
+                      <button
+                        type="button"
+                        data-bs-target="#carouselPedalpoint"
+                        data-bs-slide-to="3"
+                        aria-label="Slide 4"
+                      ></button>
+                    </div>
+                    <div class="carousel-inner border rounded">
+                      <div class="carousel-item active">
+                        <div class="ratio ratio-1x1">
+                          <img
+                            src="/images/pedalpoint/pedalpoint1.png"
+                            class="object-fit-contain zoomable-image"
+                            alt="..."
+                            style="object-position: center"
+                          />
+                        </div>
+                      </div>
+                      <div class="carousel-item">
+                        <div class="ratio ratio-1x1">
+                          <img
+                            src="/images/pedalpoint/pedalpoint2.png"
+                            class="object-fit-contain zoomable-image"
+                            alt="..."
+                            style="object-position: center"
+                          />
+                        </div>
+                      </div>
+                      <div class="carousel-item">
+                        <div class="ratio ratio-1x1">
+                          <img
+                            src="/images/pedalpoint/pedalpoint3.png"
+                            class="object-fit-contain zoomable-image"
+                            alt="..."
+                            style="object-position: center"
+                          />
+                        </div>
+                      </div>
+                      <div class="carousel-item">
+                        <div class="ratio ratio-1x1">
+                          <img
+                            src="/images/pedalpoint/pedalpoint4.png"
+                            class="object-fit-contain zoomable-image"
+                            alt="..."
+                            style="object-position: center"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                    <button
+                      class="carousel-control-prev"
+                      type="button"
+                      data-bs-target="#carouselPedalpoint"
+                      data-bs-slide="prev"
+                    >
+                      <span
+                        class="carousel-control-prev-icon"
+                        aria-hidden="true"
+                      ></span>
+                      <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button
+                      class="carousel-control-next"
+                      type="button"
+                      data-bs-target="#carouselPedalpoint"
+                      data-bs-slide="next"
+                    >
+                      <span
+                        class="carousel-control-next-icon"
+                        aria-hidden="true"
+                      ></span>
+                      <span class="visually-hidden">Next</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <p class="mt-3">
+                Pedalpoint is an online bike shop web application that I
+                developed for capstone project. The application allows users to
+                browse and purchase bikes and accessories. The admin panel
+                enables management of products, orders, and user accounts. The
+                frontend is built with React, while the backend uses Django and
+                PostgreSQL for data storage.
+              </p>
+            </div>
+
+            <!-- Intrusight -->
+            <h5>Intrusight</h5>
+            <div class="container">
+              <div class="row justify-content-center">
+                <div class="col-12 col-md-6">
+                  <div id="carouselIntrusight" class="carousel slide">
+                    <div class="carousel-indicators">
+                      <button
+                        type="button"
+                        data-bs-target="#carouselIntrusight"
+                        data-bs-slide-to="0"
+                        class="active"
+                        aria-current="true"
+                        aria-label="Slide 1"
+                      ></button>
+                      <button
+                        type="button"
+                        data-bs-target="#carouselIntrusight"
+                        data-bs-slide-to="1"
+                        aria-label="Slide 2"
+                      ></button>
+                      <button
+                        type="button"
+                        data-bs-target="#carouselIntrusight"
+                        data-bs-slide-to="2"
+                        aria-label="Slide 3"
+                      ></button>
+                      <button
+                        type="button"
+                        data-bs-target="#carouselIntrusight"
+                        data-bs-slide-to="3"
+                        aria-label="Slide 4"
+                      ></button>
+                      <button
+                        type="button"
+                        data-bs-target="#carouselIntrusight"
+                        data-bs-slide-to="4"
+                        aria-label="Slide 5"
+                      ></button>
+                      <button
+                        type="button"
+                        data-bs-target="#carouselIntrusight"
+                        data-bs-slide-to="5"
+                        aria-label="Slide 6"
+                      ></button>
+                    </div>
+                    <div class="carousel-inner border rounded">
+                      <div class="carousel-item active">
+                        <div class="ratio ratio-1x1">
+                          <img
+                            src="/images/intrusight/intrusight1.jpg"
+                            class="object-fit-contain zoomable-image"
+                            alt="..."
+                            style="object-position: center"
+                          />
+                        </div>
+                      </div>
+                      <div class="carousel-item">
+                        <div class="ratio ratio-1x1">
+                          <img
+                            src="/images/intrusight/intrusight2.jpg"
+                            class="object-fit-contain zoomable-image"
+                            alt="..."
+                            style="object-position: center"
+                          />
+                        </div>
+                      </div>
+                      <div class="carousel-item">
+                        <div class="ratio ratio-1x1">
+                          <img
+                            src="/images/intrusight/intrusight3.jpg"
+                            class="object-fit-contain zoomable-image"
+                            alt="..."
+                            style="object-position: center"
+                          />
+                        </div>
+                      </div>
+                      <div class="carousel-item">
+                        <div class="ratio ratio-1x1">
+                          <img
+                            src="/images/intrusight/intrusight4.jpg"
+                            class="object-fit-contain zoomable-image"
+                            alt="..."
+                            style="object-position: center"
+                          />
+                        </div>
+                      </div>
+                      <div class="carousel-item">
+                        <div class="ratio ratio-1x1">
+                          <img
+                            src="/images/intrusight/intrusight5.jpg"
+                            class="object-fit-contain zoomable-image"
+                            alt="..."
+                            style="object-position: center"
+                          />
+                        </div>
+                      </div>
+                      <div class="carousel-item">
+                        <div class="ratio ratio-1x1">
+                          <img
+                            src="/images/intrusight/intrusight6.jpg"
+                            class="object-fit-contain zoomable-image"
+                            alt="..."
+                            style="object-position: center"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                    <button
+                      class="carousel-control-prev"
+                      type="button"
+                      data-bs-target="#carouselIntrusight"
+                      data-bs-slide="prev"
+                    >
+                      <span
+                        class="carousel-control-prev-icon"
+                        aria-hidden="true"
+                      ></span>
+                      <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button
+                      class="carousel-control-next"
+                      type="button"
+                      data-bs-target="#carouselIntrusight"
+                      data-bs-slide="next"
+                    >
+                      <span
+                        class="carousel-control-next-icon"
+                        aria-hidden="true"
+                      ></span>
+                      <span class="visually-hidden">Next</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <p class="mt-3">
+                Intrusight is an app I did for commission for a client. It is an
+                app that receives alerts from security cameras and notifies the
+                user when motion is detected. The app also allows the user to
+                view the live feed from the cameras and review recorded footage.
+                The app is built on Android Studio using Java and Firebase for
+                the backend.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Achievements Modal -->
+    <div
+      class="modal fade"
+      id="achievementsModal"
+      tabindex="-1"
+      aria-labelledby="staticBackdropLabel"
+      aria-hidden="true"
+    >
+      <div
+        class="modal-dialog modal-dialog-scrollable modal-dialog-centered modal-lg"
+      >
+        <div class="modal-content">
+          <div class="modal-header">
+            <h1 class="modal-title fs-5" id="staticBackdropLabel">
+              Achievements
+            </h1>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body text-center">
+            <h5>Tagisan ng Talino 2024 Codefest</h5>
+            <div class="container">
+              <div class="row justify-content-center">
+                <div class="col-12 col-md-6">
+                  <div id="carouselExampleCaptions" class="carousel slide">
+                    <div class="carousel-indicators">
+                      <button
+                        type="button"
+                        data-bs-target="#carouselExampleCaptions"
+                        data-bs-slide-to="0"
+                        class="active"
+                        aria-current="true"
+                        aria-label="Slide 1"
+                      ></button>
+                      <button
+                        type="button"
+                        data-bs-target="#carouselExampleCaptions"
+                        data-bs-slide-to="1"
+                        aria-label="Slide 2"
+                      ></button>
+                      <button
+                        type="button"
+                        data-bs-target="#carouselExampleCaptions"
+                        data-bs-slide-to="2"
+                        aria-label="Slide 3"
+                      ></button>
+                    </div>
+                    <div class="carousel-inner border rounded">
+                      <div class="carousel-item active">
+                        <div class="ratio ratio-1x1">
+                          <img
+                            src="/images/achievements/local.jpg"
+                            class="object-fit-contain zoomable-image"
+                            alt="..."
+                            style="object-position: center"
+                          />
+                        </div>
+                      </div>
+                      <div class="carousel-item">
+                        <div class="ratio ratio-1x1">
+                          <img
+                            src="/images/achievements/cluster.jpg"
+                            class="object-fit-contain zoomable-image"
+                            alt="..."
+                            style="object-position: center"
+                          />
+                        </div>
+                      </div>
+                      <div class="carousel-item">
+                        <div class="ratio ratio-1x1">
+                          <img
+                            src="/images/achievements/nationals.jpg"
+                            class="object-fit-contain zoomable-image"
+                            alt="..."
+                            style="object-position: center"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                    <button
+                      class="carousel-control-prev"
+                      type="button"
+                      data-bs-target="#carouselExampleCaptions"
+                      data-bs-slide="prev"
+                    >
+                      <span
+                        class="carousel-control-prev-icon"
+                        aria-hidden="true"
+                      ></span>
+                      <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button
+                      class="carousel-control-next"
+                      type="button"
+                      data-bs-target="#carouselExampleCaptions"
+                      data-bs-slide="next"
+                    >
+                      <span
+                        class="carousel-control-next-icon"
+                        aria-hidden="true"
+                      ></span>
+                      <span class="visually-hidden">Next</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="mt-3">
+              Tagisan ng Talino: Codefest is a mobile app hackathon where teams
+              are given limited time to create an app that addresses a presented
+              problem. The Local and Cluster levels are each held for 6 hours,
+              while the National level lasts for 36 hours. Our team, Blue Flag,
+              from STI College Sta. Maria, came out on top at the Cluster level,
+              which included STI Malolos, STI Baliuag, STI Meycauayan, STI
+              Angeles, and STI Laoag. This victory led us to represent Cluster 6
+              in the National level, held at STI College Ortigas-Cainta.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fullscreen zoom overlay -->
+    <div id="zoomOverlay" style="display: none">
+      <img id="zoomedImage" src="" alt="" />
+    </div>
+    <!-- About Me Modal -->
+    <div
+      class="modal fade"
+      id="aboutMeModal"
+      tabindex="-1"
+      aria-labelledby="staticBackdropLabel"
+      aria-hidden="true"
+    >
+      <div
+        class="modal-dialog modal-dialog-scrollable modal-dialog-centered modal-lg"
+      >
+        <div class="modal-content">
+          <div class="modal-header">
+            <h1 class="modal-title fs-5" id="staticBackdropLabel">About Me</h1>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <p>
+              I'm Ralph Zhyros Serrano Ompoc, a fourth-year Information
+              Technology student at STI College Sta Maria with a cumulative GWA
+              of 1.48. I'm proficient in Java and Python, and knowledgeable in
+              JavaScript, TypeScript, Kotlin, and C#. I'm knowledgeable in Web
+              Development, currently working with React for frontend and Django
+              for backend. I also have experience in Android App Development,
+              and I've worked with databases including PostgreSQL and Firebase.
+            </p>
+            <p>
+              In addition to my technical skills, I'm a strong problem-solver
+              and quick learner who's always open to learning new technologies
+              and approaches. I'm resilient when facing challenges and
+              consistently work to find effective solutions. I thrive both in
+              collaborative team environments and when working independently. I
+              have strong attention to detail and often hyperfocus on problems
+              until I get things exactly right, which drives me to build better
+              solutions. I also enjoy helping others learn and am always happy
+              to share my knowledge when someone needs help understanding a
+              concept.
+            </p>
+            <p>
+              What excites me most about development is the process of building
+              things. Outside of coding, I enjoy building and fixing PCs, which
+              complements my technical mindset. My goal is to pursue a career as
+              a full-stack or backend developer, continuing to learn and apply
+              my skills to create meaningful, real-world solutions.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+    <script src="index.js"></script>
+  </body>
+</html>
