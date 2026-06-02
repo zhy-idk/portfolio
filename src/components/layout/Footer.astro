@@ -1,0 +1,19 @@
+---
+import { profile } from "../../data/profile";
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-outline-variant/40 bg-surface/80">
+  <div class="site-container flex flex-col gap-6 py-10 text-sm text-on-surface-variant md:flex-row md:items-center md:justify-between">
+    <div class="space-y-2">
+      <p class="text-text-bright">{profile.name}</p>
+      <p>(c) {year} - Built with Astro + Tailwind</p>
+    </div>
+    <div class="flex flex-wrap gap-4">
+      <a class="hover:text-primary" href={profile.githubUrl} target="_blank" rel="noreferrer">GitHub</a>
+      <a class="hover:text-primary" href={profile.linkedinUrl} target="_blank" rel="noreferrer">LinkedIn</a>
+      <a class="hover:text-primary" href={`mailto:${profile.email}`}>Email</a>
+      <a class="hover:text-primary" href={profile.resumeUrl} target="_blank" rel="noreferrer">Resume</a>
+    </div>
+  </div>
+</footer>

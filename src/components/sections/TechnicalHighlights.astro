@@ -1,0 +1,46 @@
+---
+import SectionHeading from "../ui/SectionHeading.astro";
+import SkillsMatrix from "../ui/SkillsMatrix.astro";
+import { skillGroups } from "../../data/skills";
+
+const highlights = [
+  {
+    title: "Backend Systems",
+    body: "Django, FastAPI, Python, REST APIs"
+  },
+  {
+    title: "Frontend Interfaces",
+    body: "React, JavaScript, TypeScript, Tailwind"
+  },
+  {
+    title: "Mobile Applications",
+    body: "Android Studio, Java, Kotlin, Firebase"
+  },
+  {
+    title: "Workflow and Quality",
+    body: "Git, Docker, Postman, monitoring"
+  }
+];
+---
+
+<section class="section">
+  <div class="site-container">
+    <SectionHeading
+      eyebrow="Technical"
+      title="Highlights and toolset"
+      description="I usually work closest to the backend and system logic, but I can build across the stack when the project needs it."
+    />
+    <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+      {highlights.map((highlight) => (
+        <div class="rounded-lg border border-outline-variant/60 bg-surface-container/70 p-5">
+          <h3 class="text-lg font-semibold text-text-bright">{highlight.title}</h3>
+          <p class="mt-2 text-sm text-on-surface-variant">{highlight.body}</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-10">
+      <SkillsMatrix groups={skillGroups} />
+    </div>
+  </div>
+</section>

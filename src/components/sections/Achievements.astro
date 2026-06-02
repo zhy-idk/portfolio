@@ -1,0 +1,20 @@
+---
+import SectionHeading from "../ui/SectionHeading.astro";
+import AchievementCard from "../ui/AchievementCard.astro";
+import { achievements } from "../../data/achievements";
+---
+
+<section id="achievements" class="section">
+  <div class="site-container">
+    <SectionHeading
+      eyebrow="Achievements"
+      title="Competitive milestones"
+      description="Award highlights and competitive achievements that reflect real delivery under pressure."
+    />
+    <div class="grid gap-6 lg:grid-cols-2">
+      {achievements.map((achievement) => (
+        <AchievementCard achievement={achievement} />
+      ))}
+    </div>
+  </div>
+</section>

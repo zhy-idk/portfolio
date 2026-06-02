@@ -1,0 +1,22 @@
+---
+import SectionHeading from "../ui/SectionHeading.astro";
+import ProjectCard from "../ui/ProjectCard.astro";
+import { projects } from "../../data/projects";
+
+const featured = projects.filter((project) => project.featured);
+---
+
+<section id="works" class="section">
+  <div class="site-container">
+    <SectionHeading
+      eyebrow="Works"
+      title="Featured projects"
+      description="Selected projects and case studies showing my experience across web development, mobile development, backend logic, and real-world system workflows."
+    />
+    <div class="grid gap-6 lg:grid-cols-2">
+      {featured.map((project) => (
+        <ProjectCard project={project} />
+      ))}
+    </div>
+  </div>
+</section>

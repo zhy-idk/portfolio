@@ -1,0 +1,25 @@
+---
+import SectionHeading from "../ui/SectionHeading.astro";
+import { seminars } from "../../data/seminars";
+---
+
+<section class="section" id="seminars">
+  <div class="site-container">
+    <SectionHeading
+      eyebrow="Seminars & Training"
+      title="Continuous learning"
+      description="Seminars and training sessions I've attended to expand my skills."
+    />
+    <div class="grid gap-4 md:grid-cols-2">
+      {seminars.map((seminar) => (
+        <article class="rounded-lg border border-outline-variant/60 bg-surface-container/70 p-5">
+          <h3 class="text-base font-semibold text-text-bright">{seminar.title}</h3>
+          <p class="mt-2 text-sm text-on-surface-variant">
+            {seminar.organization}
+          </p>
+          <p class="mt-1 text-xs text-primary">{seminar.date}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
