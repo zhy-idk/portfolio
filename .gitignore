@@ -29,14 +29,10 @@ pnpm-debug.log*
 # temporary resume extraction folder
 .tmp_resume/
 
-# source images (copied to public)
-images/
-
 # legacy code
 legacy/
 
-# source assets (copied to public)
-assets/
+
 
 # dev plans
 .plans
