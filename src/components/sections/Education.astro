@@ -1,0 +1,31 @@
+---
+import SectionHeading from "../ui/SectionHeading.astro";
+import { education } from "../../data/education";
+---
+
+<section class="section" id="education">
+  <div class="site-container">
+    <SectionHeading
+      eyebrow="Education"
+      title="Academic background"
+      description="My formal education and academic achievements."
+    />
+    <div class="space-y-6">
+      {education.map((entry) => (
+        <article class="rounded-lg border border-outline-variant/60 bg-surface-container/70 p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="text-xl font-semibold text-text-bright">{entry.degree}</h3>
+              <p class="text-sm text-on-surface-variant">
+                {entry.school} - {entry.period}
+              </p>
+            </div>
+          </div>
+          {entry.highlight && (
+            <p class="mt-4 text-sm font-medium text-primary">{entry.highlight}</p>
+          )}
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

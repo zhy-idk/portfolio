@@ -1,0 +1,45 @@
+---
+import Button from "../ui/Button.astro";
+import { profile } from "../../data/profile";
+---
+
+<section id="top" class="section">
+  <div class="site-container grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+    <div class="space-y-6">
+      <p class="text-xs font-semibold uppercase tracking-[0.35em] text-primary/80 font-mono">
+        {profile.role}
+      </p>
+      <h1 class="text-4xl font-semibold text-text-bright sm:text-5xl lg:text-6xl">
+        I got into dev because I liked figuring things out. That hasn't changed.
+      </h1>
+      <p class="max-w-xl text-base text-on-surface-variant sm:text-lg">
+        I'm Ralph Zhyros Ompoc, an IT student with a strong foundation in Android and full-stack development. I build web and mobile tools with React, Django, FastAPI, and PostgreSQL — and I'm still early in my career, but I build real things and take the craft seriously.
+      </p>
+    </div>
+
+    <div class="rounded-2xl border border-outline-variant/60 bg-surface-container/70 p-6 shadow-primary-glow">
+      <div class="space-y-5">
+        <p class="text-xs font-semibold uppercase tracking-[0.3em] text-primary/80 font-mono">
+          Snapshot
+        </p>
+        <div class="space-y-3">
+          <p class="text-lg font-semibold text-text-bright">{profile.shortBio}</p>
+        </div>
+        <div class="space-y-2 text-sm text-on-surface-variant">
+          <div class="flex items-center justify-between">
+            <span>Focus</span>
+            <span class="text-text-bright">Full-stack + Android</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span>Primary stack</span>
+            <span class="text-text-bright">React / Django / FastAPI / PostgreSQL</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span>Availability</span>
+            <span class="text-text-bright">Open for opportunities</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

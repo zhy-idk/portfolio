@@ -1,0 +1,169 @@
+---
+import type { Achievement } from "../../data/achievements";
+
+const { achievement } = Astro.props as { achievement: Achievement };
+const hasImages = achievement.images && achievement.images.length > 0;
+const carouselId = `carousel-${achievement.title.toLowerCase().replace(/\s+/g, "-")}`;
+---
+
+<article class="flex h-full flex-col gap-5 rounded-lg border border-outline-variant/60 bg-surface-container/70 p-6">
+  <div class="flex items-start gap-4">
+    <div class="space-y-2 flex-1">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-primary/80 font-mono">
+        {achievement.label}
+      </p>
+      <h3 class="text-xl font-semibold text-text-bright">{achievement.title}</h3>
+      <p class="text-sm text-on-surface-variant">
+        {achievement.organization} - {achievement.date}
+      </p>
+    </div>
+  </div>
+
+  {hasImages && (
+    <div class="relative" id={carouselId}>
+      <div class="carousel-container overflow-hidden rounded-lg border border-outline-variant/60">
+        <div class="carousel-track flex transition-transform duration-300 ease-out">
+          {achievement.images?.map((image, index) => (
+            <img
+              src={image.src}
+              alt={image.alt}
+              loading="lazy"
+              class="carousel-slide aspect-[4/3] w-full flex-shrink-0 cursor-pointer object-cover"
+              data-index={index}
+              onclick="openLightbox(this)"
+            />
+          ))}
+        </div>
+      </div>
+      {achievement.images && achievement.images.length > 1 && (
+        <div class="mt-3 flex items-center justify-center gap-2">
+          <button
+            class="carousel-prev rounded-full border border-outline-variant/60 bg-surface-container-high p-2 hover:bg-primary/10"
+            aria-label="Previous image"
+            onclick="prevSlide(this)"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <div class="carousel-dots flex gap-2">
+            {achievement.images.map((_, index) => (
+              <button
+                class={`carousel-dot h-2 w-2 rounded-full ${index === 0 ? "bg-primary" : "bg-outline-variant"}`}
+                data-index={index}
+                onclick="goToSlide(this)"
+                aria-label={`Go to image ${index + 1}`}
+              />
+            ))}
+          </div>
+          <button
+            class="carousel-next rounded-full border border-outline-variant/60 bg-surface-container-high p-2 hover:bg-primary/10"
+            aria-label="Next image"
+            onclick="nextSlide(this)"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      )}
+    </div>
+  )}
+
+  <p class="text-sm text-on-surface-variant">{achievement.summary}</p>
+  <ul class="space-y-2 text-sm text-on-surface-variant">
+    {achievement.details.map((detail) => (
+      <li class="flex gap-2">
+        <span class="mt-1 inline-block h-1.5 w-1.5 rounded-full bg-primary"></span>
+        <span>{detail}</span>
+      </li>
+    ))}
+  </ul>
+</article>
+
+<!-- Lightbox -->
+<div id="lightbox" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/90 p-4" onclick="closeLightbox(event)">
+  <button class="absolute right-4 top-4 rounded-full bg-white/10 p-2 text-white hover:bg-white/20" aria-label="Close lightbox">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+    </svg>
+  </button>
+  <img id="lightbox-image" src="" alt="" class="max-h-[90vh] max-w-[90vw] rounded-lg object-contain" />
+</div>
+
+<script>
+  function getCarouselElements(button: HTMLElement) {
+    const container = button.closest('[id^="carousel-"]');
+    if (!container) return null;
+    const track = container.querySelector('.carousel-track') as HTMLElement;
+    const slides = container.querySelectorAll('.carousel-slide') as NodeListOf<HTMLElement>;
+    const dots = container.querySelectorAll('.carousel-dot') as NodeListOf<HTMLElement>;
+    return { container, track, slides, dots };
+  }
+
+  function getCurrentIndex(container: HTMLElement): number {
+    const track = container.querySelector('.carousel-track') as HTMLElement;
+    const transform = track.style.transform;
+    const match = transform.match(/translateX\(-?(\d+)%\)/);
+    if (match) {
+      return parseInt(match[1]) / 100;
+    }
+    return 0;
+  }
+
+  function updateCarousel(track: HTMLElement, slides: NodeListOf<HTMLElement>, dots: NodeListOf<HTMLElement>, index: number) {
+    const slideWidth = 100;
+    track.style.transform = `translateX(-${index * slideWidth}%)`;
+    dots.forEach((dot, i) => {
+      dot.classList.toggle('bg-primary', i === index);
+      dot.classList.toggle('bg-outline-variant', i !== index);
+    });
+  }
+
+  globalThis.prevSlide = function(button: HTMLElement) {
+    const elements = getCarouselElements(button);
+    if (!elements) return;
+    const { container, track, slides, dots } = elements;
+    const currentIndex = getCurrentIndex(container);
+    const newIndex = currentIndex === 0 ? slides.length - 1 : currentIndex - 1;
+    updateCarousel(track, slides, dots, newIndex);
+  };
+
+  globalThis.nextSlide = function(button: HTMLElement) {
+    const elements = getCarouselElements(button);
+    if (!elements) return;
+    const { container, track, slides, dots } = elements;
+    const currentIndex = getCurrentIndex(container);
+    const newIndex = currentIndex === slides.length - 1 ? 0 : currentIndex + 1;
+    updateCarousel(track, slides, dots, newIndex);
+  };
+
+  globalThis.goToSlide = function(button: HTMLElement) {
+    const elements = getCarouselElements(button);
+    if (!elements) return;
+    const { container, track, slides, dots } = elements;
+    const index = parseInt(button.dataset.index || '0');
+    updateCarousel(track, slides, dots, index);
+  };
+
+  globalThis.openLightbox = function(img: HTMLElement) {
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-image') as HTMLImageElement;
+    if (lightbox && lightboxImg) {
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+  };
+
+  globalThis.closeLightbox = function(event: MouseEvent) {
+    const lightbox = document.getElementById('lightbox');
+    if (lightbox && event.target === lightbox) {
+      lightbox.classList.add('hidden');
+      lightbox.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+  };
+</script>

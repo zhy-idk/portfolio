@@ -1,0 +1,26 @@
+---
+import SectionHeading from "../ui/SectionHeading.astro";
+import Button from "../ui/Button.astro";
+import { profile } from "../../data/profile";
+---
+
+<section id="contact" class="section">
+  <div class="site-container">
+    <div class="rounded-2xl border border-outline-variant/60 bg-surface-container/80 p-8 md:p-10">
+      <SectionHeading
+        eyebrow="Contact"
+        title="Interested in working together?"
+        description={profile.availability}
+        email={profile.email}
+        phone={profile.phone}
+        level={3}
+      />
+      <div class="flex flex-wrap gap-3">
+        <Button href={`mailto:${profile.email}`} variant="ghost">Email</Button>
+        <Button href={profile.linkedinUrl} external variant="ghost">LinkedIn</Button>
+        <Button href={profile.githubUrl} external variant="ghost">GitHub</Button>
+        <Button href={profile.resumeUrl} external variant="ghost">Resume</Button>
+      </div>
+    </div>
+  </div>
+</section>

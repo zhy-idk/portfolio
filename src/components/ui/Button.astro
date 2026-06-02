@@ -1,0 +1,32 @@
+---
+const {
+  href,
+  variant = "primary",
+  external = false,
+  className = ""
+} = Astro.props;
+
+const base =
+  "inline-flex items-center justify-center gap-2 rounded-full px-5 py-2 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+
+const variants = {
+  primary:
+    "bg-primary text-surface-deep shadow-primary-glow hover:brightness-110",
+  ghost:
+    "border border-outline-variant/70 bg-transparent text-on-surface hover:border-primary/70 hover:text-primary",
+  soft:
+    "bg-surface-container text-on-surface hover:bg-surface-container-high"
+};
+
+const rel = external ? "noreferrer" : undefined;
+const target = external ? "_blank" : undefined;
+---
+
+<a
+  href={href}
+  rel={rel}
+  target={target}
+  class={`${base} ${variants[variant] ?? variants.primary} ${className}`}
+>
+  <slot />
+</a>

@@ -1,0 +1,34 @@
+---
+import SectionHeading from "../ui/SectionHeading.astro";
+---
+
+<section id="about" class="section">
+  <div class="site-container">
+    <SectionHeading
+      eyebrow="About"
+      title="How I work"
+      description="A quick overview of my background, strengths, and approach to building software."
+    />
+    <div class="grid gap-6 rounded-2xl border border-outline-variant/60 bg-surface-container/70 p-6 lg:grid-cols-3">
+      <div class="space-y-3 lg:col-span-2">
+        <p class="text-sm text-on-surface-variant">
+          I'm Ralph Zhyros Serrano Ompoc, an Information Technology student focused on building practical software for real workflows. My strongest interests are backend development, full-stack web applications, automation, and monitoring tools.
+        </p>
+        <p class="text-sm text-on-surface-variant">
+          I have worked with React, Django, PostgreSQL, Android Studio, Java, Firebase, Python, JavaScript, TypeScript, Kotlin, and C#. I enjoy breaking down vague problems into systems that are easier to use, test, and maintain.
+        </p>
+        <p class="text-sm text-on-surface-variant">
+          Outside of coding, I like building and fixing PCs, which fits the way I approach software: diagnose carefully, understand the parts, and improve the system until it works reliably.
+        </p>
+      </div>
+      <div class="rounded-xl border border-outline-variant/60 bg-surface-container-high p-5 text-sm text-on-surface-variant">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-primary/80 font-mono">Working style</p>
+        <ul class="mt-4 space-y-3">
+          <li>Document requirements early and confirm scope before building.</li>
+          <li>Prefer backend-first design with clear API contracts.</li>
+          <li>Use tooling and monitoring to keep systems reliable.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
